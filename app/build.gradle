@@ -1,0 +1,39 @@
+plugins {
+    id 'com.android.application'
+}
+android {
+    namespace 'com.helixforge'
+    compileSdk 35
+    defaultConfig {
+        applicationId "com.helixforge"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        externalNativeBuild {
+            cmake {
+                cppFlags "-std=c++17 -frtti -fexceptions"
+            }
+        }
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    externalNativeBuild {
+        cmake {
+            path "src/main/cpp/CMakeLists.txt"
+            version "3.22.1"
+        }
+    }
+    ndkVersion '27.2.12479018'
+}
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+}
